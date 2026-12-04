@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a20">
+  <meta name="description" content="Search and access lifting equipment certificates in one place.">
+  <title>Lifting Certificates | Document Library</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f7f7;
+      --muted: #aab8bc;
+      --accent: #e9a43a;
+      --panel: rgba(15, 25, 30, .88);
+      --line: rgba(255,255,255,.13);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: #101a20 url('./workshop.jpg') center / cover fixed no-repeat;
+      font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background: linear-gradient(110deg, rgba(7,14,18,.91), rgba(7,14,18,.72) 58%, rgba(7,14,18,.55));
+    }
+    a { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: .88rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(233,164,58,.65); border-radius: 10px; color: var(--accent); font-size: 1.1rem; }
+    main { padding: clamp(52px, 9vw, 104px) 0 64px; }
+    .eyebrow { color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 12px 0 14px; font-size: clamp(2.4rem, 6vw, 4.65rem); line-height: 1.03; letter-spacing: -.055em; }
+    .intro { max-width: 620px; margin: 0; color: #d3dcde; font-size: 1.08rem; }
+    .search-panel { margin-top: 36px; padding: 10px; max-width: 790px; display: flex; gap: 10px; align-items: center; background: rgba(255,255,255,.97); border: 1px solid rgba(255,255,255,.4); border-radius: 14px; box-shadow: 0 18px 60px rgba(0,0,0,.26); }
+    .search-icon { padding-left: 12px; color: #536168; font-size: 1.3rem; }
+    #search { width: 100%; padding: 11px 8px; border: 0; outline: 0; color: #172329; background: transparent; font: inherit; }
+    #search::placeholder { color: #758188; }
+    .search-hint { padding: 6px 10px; color: #627078; border: 1px solid #dfe4e5; border-radius: 7px; font-size: .72rem; white-space: nowrap; }
+    .library { margin-top: 56px; padding: clamp(22px, 4vw, 38px); background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 80px rgba(0,0,0,.25); backdrop-filter: blur(14px); }
+    .library-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 24px; }
+    h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -.03em; }
+    #count { color: var(--muted); font-size: .9rem; }
+    #status { color: var(--muted); padding: 14px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 12px; }
+    .file-card { min-width: 0; display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.045); transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+    .file-card:hover { transform: translateY(-2px); background: rgba(255,255,255,.085); border-color: rgba(233,164,58,.55); }
+    .pdf-icon { display: grid; flex: 0 0 42px; height: 46px; place-items: center; color: #ffcf83; background: rgba(233,164,58,.12); border-radius: 9px; font-size: .68rem; font-weight: 850; }
+    .file-info { min-width: 0; flex: 1; }
+    .file-name { display: block; overflow: hidden; color: var(--ink); font-size: .95rem; font-weight: 700; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+    .file-name:hover { color: #ffd18b; }
+    .file-folder { display: block; overflow: hidden; margin-top: 4px; color: var(--muted); font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+    .open-link { color: var(--accent); font-size: 1.15rem; text-decoration: none; }
+    .empty { grid-column: 1 / -1; padding: 28px; color: var(--muted); text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
+    footer { padding: 24px 0 36px; color: #c0cbce; font-size: .82rem; }
+    footer a { color: #ffd18b; }
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 28px, 1120px); }
+      header { padding: 18px 0; }
+      .search-panel { gap: 4px; }
+      .search-hint { display: none; }
+      .library { margin-top: 38px; }
+      .library-head { align-items: start; flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell brand"><span class="brand-mark" aria-hidden="true">⌁</span><span>Lifting Certificates</span></div>
+  </header>
+  <main class="shell">
+    <div class="eyebrow">Document library</div>
+    <h1>Equipment records,<br>within easy reach.</h1>
+    <p class="intro">Find and open lifting equipment certificates from the workshop document archive.</p>
+
+    <label class="search-panel" for="search">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="Search certificates, equipment or folders…" autocomplete="off" aria-label="Search PDF certificates">
+      <span class="search-hint">LIVE SEARCH</span>
+    </label>
+
+    <section class="library" aria-labelledby="library-title">
+      <div class="library-head">
+        <h2 id="library-title">Certificates</h2>
+        <span id="count" aria-live="polite">Loading documents…</span>
+      </div>
+      <div id="status" role="status">Connecting to the document archive…</div>
+      <div class="grid" id="results"></div>
+    </section>
+  </main>
+  <footer class="shell">Documents are served from this repository. <a href="https://github.com/Abdul-HSE01/Lifting-Certificates-">View the archive on GitHub</a></footer>
+
+  <script>
+    (() => {
+      const owner = 'Abdul-HSE01';
+      const repo = 'Lifting-Certificates-';
+      const branch = 'main';
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`;
+      const search = document.getElementById('search');
+      const results = document.getElementById('results');
+      const status = document.getElementById('status');
+      const count = document.getElementById('count');
+      let documents = [];
+
+      function render() {
+        const term = search.value.trim().toLocaleLowerCase();
+        const matches = documents.filter(file => `${file.name} ${file.folder}`.toLocaleLowerCase().includes(term));
+        results.replaceChildren();
+        count.textContent = `${matches.length} ${matches.length === 1 ? 'document' : 'documents'}`;
+        if (!matches.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = documents.length ? 'No certificates match your search. Try another keyword.' : 'No PDF certificates were found in the repository.';
+          results.append(empty);
+          return;
+        }
+        const fragment = document.createDocumentFragment();
+        for (const file of matches) {
+          const card = document.createElement('article');
+          card.className = 'file-card';
+          const icon = document.createElement('span');
+          icon.className = 'pdf-icon';
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = 'PDF';
+          const info = document.createElement('div');
+          info.className = 'file-info';
+          const link = document.createElement('a');
+          link.className = 'file-name';
+          link.href = `https://github.com/${owner}/${repo}/blob/${branch}/${file.path.split('/').map(encodeURIComponent).join('/')}`;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = file.name;
+          link.title = file.name;
+          const folder = document.createElement('span');
+          folder.className = 'file-folder';
+          folder.textContent = file.folder || 'Repository root';
+          info.append(link, folder);
+          const open = document.createElement('a');
+          open.className = 'open-link';
+          open.href = link.href;
+          open.target = '_blank';
+          open.rel = 'noopener noreferrer';
+          open.setAttribute('aria-label', `Open ${file.name} on GitHub`);
+          open.textContent = '↗';
+          card.append(icon, info, open);
+          fragment.append(card);
+        }
+        results.append(fragment);
+      }
+
+      search.addEventListener('input', render);
+      fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
+        .then(response => {
+          if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+          return response.json();
+        })
+        .then(data => {
+          documents = (data.tree || [])
+            .filter(item => item.type === 'blob' && item.path.toLocaleLowerCase().endsWith('.pdf'))
+            .map(item => ({
+              path: item.path,
+              name: item.path.split('/').pop(),
+              folder: item.path.includes('/') ? item.path.slice(0, item.path.lastIndexOf('/')).replaceAll('/', ' / ') : ''
+            }))
+            .sort((a, b) => a.name.localeCompare(b.name));
+          status.hidden = true;
+          render();
+        })
+        .catch(error => {
+          status.textContent = 'Unable to load the certificate list right now. Please try again later or browse the archive on GitHub.';
+          count.textContent = 'Archive unavailable';
+          console.error('Could not load repository PDF files:', error);
+        });
+    })();
+  </script>
+</body>
+</html>
